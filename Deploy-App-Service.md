@@ -28,3 +28,11 @@ At this point there are two ways to deploy your application to an Azure App Serv
 The recommended method of code deployment for App Services in production is to use either the Azure Powershell script or Azure CLI, in combination with Visual Studio's Folder Deployment to create and deploy a zip file to the App Service. This will properly set all of the files to read-only to properly secure a production deployment.
 
 The script in this repository will deploy code using the Azure Powershell actions. For instructions on how to use the Azure CLI to deploy a zip file, see https://learn.microsoft.com/en-us/azure/app-service/scripts/cli-deploy-ftp
+
+## Connecting your application to your deployed database
+
+On the "Configuration" tab in the resource tray on the left of the screen when you are viewing your deployed App Service, you can add connection strings, and configuration variables here. As long as you are using the standard .NET Framework or .NET 6 Configuration process, the variables you set here will override any values you have set in your web.config or appconfig.json files. Simply add a ConnectionString with the value of your connection string from your SQL Database to the ConnectionStrings list here.
+
+## VNET Integration
+
+It is recommended that you create a VNET, Subnet, and integrate the application and database with the VNET in order to secure communications between the application and database. This is completely optional, and outside of the scope of this document. For more information see - https://learn.microsoft.com/en-us/azure/app-service/configure-vnet-integration-enable

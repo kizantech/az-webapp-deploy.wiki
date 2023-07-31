@@ -22,6 +22,9 @@
 At this point Azure will deploy the Web App Service. You should build and publish your application to a "Folder Profile" using Visual Studio.
 
 ## Deploying your application
-1. Go to the Azure Portal
-2. Find and navigate to the Web App you created.
-3. Go to the Deployment Center link on the left nav.
+
+At this point there are two ways to deploy your application to an Azure App Service without using Azure DevOps or GitHub integrations. For development environments, you can use Visual Studio to publish the application directly using the Publish action from the project context menu in Visual Studio 2019 or later. However, this method is unsafe as all code uploaded to the App Service is set to full permissions in order to allow for remote debugging through Visual Studio. This action should only be used during development of the application, and never in a production exposed application as it opens your code to vulnerability attacks.
+
+The recommended method of code deployment for App Services in production is to use either the Azure Powershell script or Azure CLI, in combination with Visual Studio's Folder Deployment to create and deploy a zip file to the App Service. This will properly set all of the files to read-only to properly secure a production deployment.
+
+The script in this repository will deploy code using the Azure Powershell actions. For instructions on how to use the Azure CLI to deploy a zip file, see https://learn.microsoft.com/en-us/azure/app-service/scripts/cli-deploy-ftp
